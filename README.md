@@ -8,12 +8,13 @@
 Airthings Consumer Api
 
 ## Overview
-An Airthings client library, a proxy web service library, and a proxy client for accessing the Airthings consumer API using ***js***, ***dotnet*** and ***vue*** components. 
+An Airthings client library, a proxy web service library, and a proxy client for accessing the Airthings consumer API using ***javacript***, ***dotnet*** and ***vue*** components. 
 
 `/docs` - Documentation  
 `/samples` - Sample proxy client applications  
 `/src` - Dotnet source for base library and proxy service  
-`/js` - Javascript client and UI (vue) library
+`/js` - Javascript client and UI (vue) library  
+
 `/vue-airthings` - Vue component library  (deprecated)
 
 ### Releases
@@ -53,7 +54,7 @@ npm install @tudormobile/airthings-client
 No dependencies. This client (all methods) is suitable for use in back-end applications (such as Cloudflare Workers). It is possible to utilize this library in front-end applications by passing in an authorization token that is mananged by other, secure means.
 
 > [!WARNING]
-> Some of the `AirthingsClient` methods require both the *clientId* and *clientSecret* values. These should not be used in front-end applications where these values can be exposed. Restrict its use in front-end applications to methods that use an *accessToken*, which you can obtain by other (secure) means. Do not utilize the `*getAccessToken()*` method on this client. 
+> Some of the `AirthingsClient` methods require both the *clientId* and *clientSecret* values. These should not be used in front-end applications where these values can be exposed. Avoid their use in front-end applications, restricting all calls to methods that use an *accessToken*, which you can obtain by other (presumably secure) means. Do not utilize the `*getAccessToken()*` method on this client. 
 
 To build a front-end UI, include the airthings-vue package.
 ```sh

@@ -1,13 +1,16 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue';
-import type { ApiStatus, DeviceReading } from '@tudormobile/airthings-shared';
+import { ref, onMounted, computed } from 'vue';
+import type { ApiStatus, DeviceReading, SensorReading } from '@tudormobile/airthings-shared';
 import ApiStatusBadge from './components/ApiStatusBadge.vue';
 import AirthingsDevice from './components/AirthingsDevice.vue';
+import AirthingsSensorReading from './components/AirthingsSensorReading.vue';
+import AirthingsBattery from './components/AirthingsBattery.vue';
 
 const status = ref<ApiStatus | null>(null);
 const loading = ref(false);
 const error = ref<string | null>(null);
 const device = ref<DeviceReading | null>(null);
+const reading = ref<SensorReading | null>(null);
 
 onMounted(() => {
   status.value = {
@@ -71,7 +74,9 @@ onMounted(() => {
       "recordedAt": "2026-11-27T13:17:30Z",
       "batteryPercentage": 8
     };
+    reading.value = device.value?.sensors?.[2] ?? null;
 });
+
 </script>
 
 <template>
@@ -82,7 +87,8 @@ onMounted(() => {
     </div>
     <p>AirthingsDevice Demo: using a simulated device reading.</p>
     <div class="demo-bg">
-      <AirthingsDevice :reading="device" sensorType="radonShortTermAvg" />
+      <AirthingsSensorReading :reading="reading" />
+      <AirthingsDevice :reading="device" sensorType="radonShortTermAvg" sensor1Type="temp" sensor2Type="humidity" />
       <AirthingsDevice :reading="device" sensorType="humidity" />
       <AirthingsDevice :reading="device" sensorType="temp" />
       <AirthingsDevice :reading="device" sensorType="co2" />
@@ -90,6 +96,13 @@ onMounted(() => {
       <AirthingsDevice :reading="device" sensorType="pressure" />
       <AirthingsDevice :reading="device" sensorType="pm25" />
       <AirthingsDevice :reading="device" sensorType="pm1" />
+      <p>Battery status:  <AirthingsBattery :level="device?.batteryPercentage" /></p>
+      <p>Good Battery: <AirthingsBattery :level="100" /></p>
+      <p>Low Battery: <AirthingsBattery :level="5" /></p>
+      <p>Plugged In: <AirthingsBattery :level="8" /></p>
+      <p>Invalid Battery: <AirthingsBattery :level="-1" /></p>
+      <p>Undefined Battery: <AirthingsBattery :level="undefined" /></p>
+      <p>Battery at 10%: <AirthingsBattery :level="10" /></p>
     </div>
     <div v-if="error" style="color: red; margin-top: 1rem">
       Error: {{ error }}
