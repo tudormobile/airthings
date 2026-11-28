@@ -59,12 +59,30 @@ jobs:
 
       - name: Output Version
         run: |
-          echo "Version: ${{ steps.version_step.outputs.semVer }}"
+          echo "Setting version to: '${{ steps.version_step.outputs.semVer }}'"
 
+# Versions is complex because we need to update both the root package and the workspace packages, 
+# as well as their dependencies and peer dependencies that reference our scoped packages.
       - name: Set npm version from GitVersion
         run: |
-          version=${{ steps.version_step.outputs.semVer }}
-          npm version --no-git-tag-version --workspaces --include-workspace-root "$version"
+          version="${{ steps.version_step.outputs.semVer }}"
+          echo "Setting version to: '$version'"
+          npm version --no-git-tag-version --ignore-scripts --workspaces-update=false --workspaces --include-workspace-root "$version"
+          node -e '
+            const fs = require("fs");
+            const v = process.argv.at(-1);
+            for (const dir of ["shared", "client", "vue"]) {
+              const p = `packages/${dir}/package.json`;
+              const pkg = JSON.parse(fs.readFileSync(p, "utf8"));
+              for (const field of ["dependencies", "peerDependencies"]) {
+                if (!pkg[field]) continue;
+                for (const dep of Object.keys(pkg[field])) {
+                  if (dep.startsWith("@tudormobile/")) pkg[field][dep] = `^${v}`;
+                }
+              }
+              fs.writeFileSync(p, JSON.stringify(pkg, null, 2) + "\n");
+            }
+          ' "$version"
 
       - name: Build
         run: npm run build
@@ -73,4 +91,8 @@ jobs:
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: npm publish --workspaces --access public
+        run: |
+          npm publish --workspace=@tudormobile/airthings-shared --access public
+          npm publish --workspace=@tudormobile/airthings-client --access public
+          npm publish --workspace=@tudormobile/airthings-vue --access public
+
