@@ -1,0 +1,38 @@
+{
+  "name": "@tudormobile/airthings-client",
+  "version": "0.1.0",
+  "description": "Tudormobile Airthings Consumer API Client",
+  "license": "MIT",
+  "author": "Bill Tudor",
+  "copyright": "Copyright (c) 2026 Bill Tudor",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "publishConfig": {
+    "registry": "https://github.com"
+  },
+  "repository": { 
+    "type": "git", "url": "https://github.com/tudormobile/airthings.git" 
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@tudormobile/airthings-shared": "^0.1.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250214.0"
+  }
+}
