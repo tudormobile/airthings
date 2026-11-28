@@ -1,4 +1,4 @@
-name: Javascript Build
+name: Javascript Package
 
 on:
   workflow_dispatch:
