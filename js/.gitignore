@@ -1,0 +1,25 @@
+# 1. Re-include the packages/ directory ignored by the root .gitignore
+!packages/
+!packages/**
+
+# 2. Dependencies
+node_modules/
+
+# 3. Build outputs & generated type declarations
+dist/
+build/
+*.tsbuildinfo
+
+# 4. Test coverage & caches
+coverage/
+.vite/
+.turbo/
+.eslintcache
+
+# 5. Logs & local environment files
+*.log
+npm-debug.log*
+pnpm-debug.log*
+.env
+.env.*
+!.env.example
