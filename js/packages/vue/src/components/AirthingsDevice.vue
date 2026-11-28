@@ -17,9 +17,10 @@ const props = withDefaults(
 );
 
 const selectedSensor = computed(() => {
-  return props?.reading?.sensors.find(
+  const result = props?.reading?.sensors.find(
     (sensor) => sensor.sensorType === props.sensorType
   );
+  return result ?? null;
 });
 
 const formattedLocalDateTime = computed(() => {
@@ -27,7 +28,7 @@ const formattedLocalDateTime = computed(() => {
   if (!timestamp) return ''
 
   const date = new Date(timestamp)
-  
+
   // Guard against invalid date strings
   if (Number.isNaN(date.getTime())) return ''
 
@@ -45,7 +46,7 @@ const formattedLocalDateTime = computed(() => {
 <template>
   <div class="airthings-device">
     <!-- Optional top branding text -->
-    <span class="device-brand">{{formattedLocalDateTime}}</span>
+    <span class="device-brand">{{ formattedLocalDateTime }}</span>
 
     <!-- Main LCD screen Display -->
     <div class="airthings-lcd-screen">
@@ -54,9 +55,17 @@ const formattedLocalDateTime = computed(() => {
 
     <!-- Optional bottom label text -->
     <span class="device-label">
-      <span style="padding-left: 1em; font-size: 1.5em;" v-if="props.sensor1Type"> <AirthingsSensorReading :reading="props.reading?.sensors.find(sensor => sensor.sensorType === props.sensor1Type)" /> </span>
-      <span style="padding-left: 1em; font-size: 1.5em;" v-if="props.sensor2Type"> <AirthingsSensorReading :reading="props.reading?.sensors.find(sensor => sensor.sensorType === props.sensor2Type)" /> </span>
-      <span style="padding-left: 1em; font-size: 1.5em;" v-if="props.reading?.batteryPercentage !== undefined"> <AirthingsBattery :level="props.reading?.batteryPercentage" /> </span>
+      <span style="padding-left: 1em; font-size: 1.5em;" v-if="props.sensor1Type">
+        <AirthingsSensorReading
+          :reading="props.reading?.sensors.find(sensor => sensor.sensorType === props.sensor1Type) ?? null" />
+      </span>
+      <span style="padding-left: 1em; font-size: 1.5em;" v-if="props.sensor2Type">
+        <AirthingsSensorReading
+          :reading="props.reading?.sensors.find(sensor => sensor.sensorType === props.sensor2Type) ?? null" />
+      </span>
+      <span style="padding-left: 1em; font-size: 1.5em;" v-if="props.reading?.batteryPercentage !== undefined">
+        <AirthingsBattery :level="props.reading?.batteryPercentage" />
+      </span>
     </span>
   </div>
 </template>
@@ -113,7 +122,8 @@ const formattedLocalDateTime = computed(() => {
   font-size: .5em;
   font-weight: 700;
   letter-spacing: 0.1em;
-  color: #64748b; /* Muted gray printed-on-plastic look */
+  color: #64748b;
+  /* Muted gray printed-on-plastic look */
   user-select: none;
   line-height: 1;
 }

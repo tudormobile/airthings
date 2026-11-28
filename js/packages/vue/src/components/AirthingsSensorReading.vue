@@ -2,7 +2,7 @@
 import type { SensorReading } from '@tudormobile/airthings-shared';
 
 const props = defineProps<{
-    reading: SensorReading | undefined;
+    reading: SensorReading | null;
 }>();
 
 const SENSOR_SYMBOLS: Record<string, string> = {
