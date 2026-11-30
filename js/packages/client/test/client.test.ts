@@ -103,10 +103,12 @@ describe('AirthingsClient', () => {
     const first = {
       serialNumber: 'device-1', home: 'Home', name: 'Living room',
       type: 'VIEW_PLUS', productName: 'View Plus', sensors: ['temp', 'humidity'],
+      recordedAt: '2026-01-01T00:00:00Z', batteryPercentage: 80,
     };
     const second = {
       serialNumber: 'device-2', home: 'Home', name: 'Office',
       type: 'VIEW_RADON', productName: 'View Radon', sensors: ['temp'],
+      recordedAt: '2026-01-01T00:00:00Z', batteryPercentage: 80,
     };
     const temperature = { sensorType: 'temp', value: 21, unit: 'c' };
     const humidity = { sensorType: 'humidity', value: 40, unit: 'pct' };
@@ -130,8 +132,8 @@ describe('AirthingsClient', () => {
           {
             accountId: 'account-1',
             devices: [
-              { serialNumber: first.serialNumber, home: first.home, name: first.name, type: first.type, productName: first.productName, sensorReadings: [temperature, humidity] },
-              { serialNumber: second.serialNumber, home: second.home, name: second.name, type: second.type, productName: second.productName, sensorReadings: [temperature] },
+              { serialNumber: first.serialNumber, home: first.home, name: first.name, type: first.type, productName: first.productName, sensorReadings: [temperature, humidity], recordedAt: first.recordedAt, batteryPercentage: first.batteryPercentage },
+              { serialNumber: second.serialNumber, home: second.home, name: second.name, type: second.type, productName: second.productName, sensorReadings: [temperature], recordedAt: second.recordedAt, batteryPercentage: second.batteryPercentage },
             ],
           },
           { accountId: 'account-2', devices: [] },
