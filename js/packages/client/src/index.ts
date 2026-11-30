@@ -4,4 +4,14 @@ export type {
   AirthingsClientOptions,
   AirthingsClientResult,
 } from './types.js';
-export type { ApiStatus, ClientResponse } from '@tudormobile/airthings-shared';
+export type {
+  ApiStatus,
+  ClientResponse,
+  AccountsPayload,
+  DevicesPayload,
+  DeviceReading,
+  DeviceReadingsPayload,
+  DeviceSensorReadings,
+  AccountReading,
+  AccountReadingPayload,
+} from '@tudormobile/airthings-shared';
