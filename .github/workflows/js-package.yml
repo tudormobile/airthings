@@ -16,7 +16,7 @@ on:
       - 'GitVersion.yml'
 
 permissions:
-  contents: read
+  contents: write
   packages: write
 
 jobs:
@@ -96,3 +96,9 @@ jobs:
           npm publish --workspace=@tudormobile/airthings-client --access public
           npm publish --workspace=@tudormobile/airthings-vue --access public
 
+      - name: Tag published version
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          tag="v${{ steps.version_step.outputs.semVer }}"
+          git tag "$tag"
+          git push origin "$tag"
