@@ -58,7 +58,7 @@ export class AirthingsClient {
         const attributes = isRecord(item.attributes) ? item.attributes : undefined;
         const name = attributes && attributes.public_name;
         if (item.id !== '8578889' &&
-            !(typeof name === 'string' && name.trim() === 'API Integrations')) continue;
+          !(typeof name === 'string' && name.trim() === 'API Integrations')) continue;
 
         if (attributes && typeof attributes.status === 'string') {
           statusValue = attributes.status.trim();
@@ -141,6 +141,8 @@ export class AirthingsClient {
           type: device.type,
           productName: device.productName,
           sensorReadings: deviceReading.sensors,
+          recordedAt: deviceReading.recordedAt,
+          batteryPercentage: deviceReading.batteryPercentage,
         });
       }
 

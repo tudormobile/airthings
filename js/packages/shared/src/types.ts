@@ -27,7 +27,7 @@ export interface DevicesPayload {
 
 export interface SensorReading {
   sensorType: string;
-  value: number;
+  value: number | null | undefined;
   unit: string;
 }
 
@@ -63,6 +63,8 @@ export interface DeviceSensorReadings {
   type: Device['type'];
   productName: Device['productName'];
   sensorReadings: DeviceReading['sensors'];
+  recordedAt: string;
+  batteryPercentage: number;
 }
 
 export interface AccountReading {
