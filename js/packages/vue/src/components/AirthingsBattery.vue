@@ -5,24 +5,28 @@ const props = defineProps({
   level: {
     type: Number,
     default: undefined
+  },
+  pluggedIn: {
+    type: Boolean,
+    default: false
   }
 })
 
 const batteryState = computed(() => {
   const val = props.level
 
-  // Show nothing if undefined, not a valid number, or outside 0–100
-  if (typeof val !== 'number' || Number.isNaN(val) || val < 0 || val > 100) {
-    return null
-  }
-
-  // Special sentinel value: 8 = plugged in
-  if (val === 8) {
+  // If the device is plugged in, show the plugged-in state regardless of battery level
+  if (props.pluggedIn) {
     return {
       symbol: '🔌',
       colorClass: 'is-plugged',
-      label: 'Plugged in'
+      label: 'Plugged in' + (typeof val === 'number' && !Number.isNaN(val) ? ` (${val}%)` : '')
     }
+  }
+
+  // Show nothing if undefined, not a valid number, or outside 0–100
+  if (typeof val !== 'number' || Number.isNaN(val) || val < 0 || val > 100) {
+    return null
   }
 
   // Less than 10 = red battery

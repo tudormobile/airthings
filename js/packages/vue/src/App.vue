@@ -99,7 +99,7 @@ onMounted(() => {
       <p>Battery status:  <AirthingsBattery :level="device?.batteryPercentage" /></p>
       <p>Good Battery: <AirthingsBattery :level="100" /></p>
       <p>Low Battery: <AirthingsBattery :level="5" /></p>
-      <p>Plugged In: <AirthingsBattery :level="8" /></p>
+      <p>Plugged In: <AirthingsBattery :level="98" :pluggedIn="true" /></p>
       <p>Invalid Battery: <AirthingsBattery :level="-1" /></p>
       <p>Undefined Battery: <AirthingsBattery :level="undefined" /></p>
       <p>Battery at 10%: <AirthingsBattery :level="10" /></p>
