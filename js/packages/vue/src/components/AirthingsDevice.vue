@@ -10,9 +10,11 @@ const props = withDefaults(
     sensorType: string;
     sensor1Type?: string;
     sensor2Type?: string;
+    pluggedIn?: boolean;
   }>(),
   {
     sensorType: 'radonShortTermAvg',
+    pluggedIn: false,
   }
 );
 
@@ -64,7 +66,7 @@ const formattedLocalDateTime = computed(() => {
           :reading="props.reading?.sensors.find(sensor => sensor.sensorType === props.sensor2Type) ?? null" />
       </span>
       <span style="padding-left: 1em; font-size: 1.5em;" v-if="props.reading?.batteryPercentage !== undefined">
-        <AirthingsBattery :level="props.reading?.batteryPercentage" />
+        <AirthingsBattery :level="props.reading?.batteryPercentage" :pluggedIn="props.pluggedIn" />
       </span>
     </span>
   </div>
